@@ -1,0 +1,100 @@
+[gd_scene format=3 uid="uid://bdc8wf1l5yvui"]
+
+[ext_resource type="PackedScene" uid="uid://c4bw5eayv41ao" path="res://player.tscn" id="1_3cish"]
+[ext_resource type="PackedScene" uid="uid://gy75wj6q0juc" path="res://pine_tree.tscn" id="2_y3pti"]
+[ext_resource type="Script" uid="uid://bid4oeuoivqu3" path="res://survivors_game.gd" id="4_qqaft"]
+
+[sub_resource type="Curve2D" id="Curve2D_l26od"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -100, -102, 0, 0, 0, 0, 1302, -100, 0, 0, 0, 0, 1307, 779, 0, 0, 0, 0, -104, 781, 0, 0, 0, 0, -104, -102)
+}
+point_count = 5
+
+[node name="Game" type="Node2D" unique_id=208569831]
+y_sort_enabled = true
+script = ExtResource("4_qqaft")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=658170271]
+layer = -5
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=1816744716]
+offset_right = 1172.0
+offset_bottom = 666.0
+
+[node name="Player" parent="." unique_id=1472207943 instance=ExtResource("1_3cish")]
+position = Vector2(588, 357)
+
+[node name="Path2D" type="Path2D" parent="Player" unique_id=4644781]
+position = Vector2(-588, -357)
+curve = SubResource("Curve2D_l26od")
+
+[node name="PathFollow2D" type="PathFollow2D" parent="Player/Path2D" unique_id=1003008102]
+unique_name_in_owner = true
+position = Vector2(1306.1782, 634.5242)
+rotation = 1.5651081
+progress = 2136.5356
+
+[node name="PineTree" parent="." unique_id=479962113 instance=ExtResource("2_y3pti")]
+position = Vector2(312, 269)
+
+[node name="PineTree2" parent="." unique_id=312870357 instance=ExtResource("2_y3pti")]
+position = Vector2(718, 556)
+
+[node name="PineTree3" parent="." unique_id=2109376007 instance=ExtResource("2_y3pti")]
+position = Vector2(641, 591)
+
+[node name="PineTree4" parent="." unique_id=106592960 instance=ExtResource("2_y3pti")]
+position = Vector2(839, 236)
+
+[node name="PineTree5" parent="." unique_id=879395630 instance=ExtResource("2_y3pti")]
+position = Vector2(343, 293)
+
+[node name="PineTree6" parent="." unique_id=2047299722 instance=ExtResource("2_y3pti")]
+position = Vector2(277, 304)
+
+[node name="PineTree7" parent="." unique_id=920128093 instance=ExtResource("2_y3pti")]
+position = Vector2(122, 582)
+
+[node name="PineTree8" parent="." unique_id=1668002115 instance=ExtResource("2_y3pti")]
+position = Vector2(259, 459)
+
+[node name="PineTree9" parent="." unique_id=381320133 instance=ExtResource("2_y3pti")]
+position = Vector2(1075, 290)
+
+[node name="PineTree10" parent="." unique_id=465654771 instance=ExtResource("2_y3pti")]
+position = Vector2(1106, 333)
+
+[node name="Timer" type="Timer" parent="." unique_id=1132569885]
+wait_time = 0.25
+autostart = true
+
+[node name="GameOver" type="CanvasLayer" parent="." unique_id=1253832495]
+unique_name_in_owner = true
+visible = false
+
+[node name="ColorRect" type="ColorRect" parent="GameOver" unique_id=180337067]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.6509804)
+
+[node name="Label" type="Label" parent="GameOver/ColorRect" unique_id=1479431955]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -11.5
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 33
+text = "GAME OVER MAN, GAME OVER"
+horizontal_alignment = 1
+vertical_alignment = 1
+uppercase = true
+
+[connection signal="health_depleted" from="Player" to="." method="_on_player_health_depleted"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

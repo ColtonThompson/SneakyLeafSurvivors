@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://rn7lu3ch8mah"]
+
+[ext_resource type="Script" uid="uid://cxmwwu4tdnlyt" path="res://gun.gd" id="1_dk5gl"]
+[ext_resource type="Texture2D" uid="uid://1gy413w0lehr" path="res://pistol/pistol.png" id="1_vk1bi"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_l26od"]
+radius = 410.00488
+
+[node name="Gun" type="Area2D" unique_id=1232612256]
+scale = Vector2(0.5, 0.5)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_dk5gl")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=39248439]
+shape = SubResource("CircleShape2D_l26od")
+
+[node name="WeaponPivot" type="Marker2D" parent="." unique_id=1387251931]
+
+[node name="Pistol" type="Sprite2D" parent="WeaponPivot" unique_id=1663026323]
+position = Vector2(98, -12)
+texture = ExtResource("1_vk1bi")
+
+[node name="ShootingPoint" type="Marker2D" parent="WeaponPivot/Pistol" unique_id=2076249770]
+unique_name_in_owner = true
+position = Vector2(26, -10)
+
+[node name="Timer" type="Timer" parent="." unique_id=1603491045]
+wait_time = 0.33
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

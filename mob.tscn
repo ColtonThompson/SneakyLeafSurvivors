@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://bbq6xcqbeyljr"]
+
+[ext_resource type="PackedScene" uid="uid://ogik4s70pgwl" path="res://characters/slime/slime.tscn" id="1_dy6sc"]
+[ext_resource type="Script" uid="uid://cbu4ecril461c" path="res://mob.gd" id="1_nokgg"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_usc5w"]
+radius = 53.037724
+
+[node name="Mob" type="CharacterBody2D" unique_id=1291132322]
+scale = Vector2(0.5, 0.5)
+collision_layer = 2
+collision_mask = 3
+script = ExtResource("1_nokgg")
+
+[node name="Slime" parent="." unique_id=2008890567 instance=ExtResource("1_dy6sc")]
+unique_name_in_owner = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=934295105]
+position = Vector2(0, -29)
+shape = SubResource("CircleShape2D_usc5w")
